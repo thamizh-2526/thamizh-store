@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - Thamizh Store</title>
+</head>
+<body>
+
+    <h1>Thamizh Store</h1>
+    <h2>My Profile</h2>
+
+    <p>Name: {{ user.first_name }}</p>
+    <p>Username: {{ user.username }}</p>
+    <p>Email: {{ user.email }}</p>
+
+    <a href="/">Back to Home</a>
+    <br><br>
+
+    <a href="{% url 'logout' %}">Logout</a>
+
+</body>
+</html>

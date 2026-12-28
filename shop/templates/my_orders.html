@@ -1,0 +1,56 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders - Thamizh Store</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <h1>My Orders</h1>
+
+    {% if orders %}
+        {% for order in orders %}
+
+            <div class="order-card">
+
+                <h3>Order #{{ order.id }}</h3>
+
+                <p>Name: {{ order.full_name }}</p>
+                <p>Phone: {{ order.phone_number }}</p>
+                <p>Address: {{ order.address }}</p>
+                <p>Total: ₹{{ order.total_amount }}</p>
+                <p>Order Status: {{ order.status }}</p>
+                <p>Date: {{ order.order_date }}</p>
+
+                <hr>
+
+                <h3>Ordered Items</h3>
+
+                {% for item in order.items.all %}
+
+                    <div class="ordered-item">
+                        <p>Product: {{ item.product_name }}</p>
+                        <p>Price: ₹{{ item.price }}</p>
+                        <p>Quantity: {{ item.quantity }}</p>
+                        <hr>
+                    </div>
+
+                {% empty %}
+                    <p>No product details available for this order.</p>
+                {% endfor %}
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+    {% else %}
+        <p>You have no orders yet.</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}">Continue Shopping</a>
+
+</body>
+</html>

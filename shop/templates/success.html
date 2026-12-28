@@ -1,0 +1,31 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Success - Thamizh Store</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <h1>🎉 Order Placed Successfully!</h1>
+
+    <h2>Thank you for shopping with Thamizh Store!</h2>
+
+    <p>Your order has been saved successfully.</p>
+
+    <a href="{% url 'home' %}">
+        <button>Continue Shopping</button>
+    </a>
+    <script>
+    localStorage.removeItem("cart");
+
+    let cartCount = document.getElementById("cart-count");
+
+    if (cartCount) {
+        cartCount.innerText = 0;
+    }
+</script>
+
+</body>
+</html>

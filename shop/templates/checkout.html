@@ -1,0 +1,71 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - Thamizh Store</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <h1>Checkout</h1>
+    <h2>Customer Details</h2>
+    <h2>Order Summary</h2>
+    <div id="order-items"></div>
+    <h3>Total: ₹<span id="order-total">0</span></h3>
+
+    <form method="POST" onsubmit="return placeOrder()">
+        {% csrf_token %}
+        <input type="hidden" name="cart_data" id="cart-data">
+        <label>Full Name:</label>
+        <input type="text" name="full_name" placeholder="Enter your name" required>
+
+        <br><br>
+
+        <label>Phone Number:</label>
+        <input type="tel" name="phone_number" placeholder="Enter phone number" required>
+
+        <br><br>
+
+        <label>Delivery Address:</label>
+        <textarea name="address"  placeholder="Enter your address" required></textarea>
+
+        <br><br>
+
+        <button type="submit">Continue</button>
+    </form>
+
+    <br>
+    <a href="{% url 'cart' %}">Back to Cart</a>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let orderItems = document.getElementById("order-items");
+    let total = 0;
+
+    cart.forEach(function(item) {
+        orderItems.innerHTML += `
+            <p>${item.name} - ₹${item.price} × ${item.quantity}</p>
+        `;
+
+        total += item.price * item.quantity;
+    });
+
+    document.getElementById("order-total").innerText = total;
+    function placeOrder() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return false;
+    }
+
+    document.getElementById("cart-data").value = JSON.stringify(cart);
+
+    return true;
+}
+</script>
+
+</body>
+</html>
